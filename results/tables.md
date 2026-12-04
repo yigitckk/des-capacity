@@ -66,6 +66,18 @@ Penalty at which the option's capacity cost equals the late-job cost it avoids.
 | 4.4 | 61 | 161 | 55 |
 | 4.6 | 34 | 90 | 31 |
 
+## Break-even near the crossover, 400 replications of 1 router × 8 h
+
+| λ | late % (1 × 8 h) | late % (2 × 8 h) | late jobs avoided / month | break-even $ per late job (2 routers) |
+|---:|---:|---:|---:|---:|
+| 3.8 | 4.0 ± 0.4 | 0.04 ± 0.03 | 3.1 (2.8–3.5) | 545 (490–614) |
+| 4.0 | 7.6 ± 0.7 | 0.04 ± 0.03 | 6.3 (5.7–6.9) | 271 (248–299) |
+| 4.2 | 14.2 ± 1.1 | 0.05 ± 0.03 | 12.4 (11.4–13.3) | 138 (128–149) |
+
+## Year-to-year spread, 1 router × 8 h at λ = 4.0 (400 simulated years)
+
+late %: mean 7.6, median 5.8, 10th pct 0.7, 90th pct 16.5, worst 47.7
+
 Capacity cost per month: 1 router, 8 h: $0, 1 router, 10 h (2 h overtime): $1,875, 1 router, 16 h (2nd shift): $5,000, 2 routers, 8 h: $1,706
 
-Runtime: 12 s
+Runtime: 59 s

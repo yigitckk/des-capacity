@@ -126,6 +126,27 @@ def main():
             cells.append(f"{capacity_cost(m, h) / avoided:,.0f}" if avoided > 0.05 else "n/a")
         lines.append(f"| {lam:.1f} | " + " | ".join(cells) + " |")
 
+    # 4) tighter break-even estimate around the crossover, 100 replications of the baseline
+    lines.append("\n## Break-even near the crossover, 400 replications of 1 router × 8 h\n")
+    lines.append("| λ | late % (1 × 8 h) | late % (2 × 8 h) | late jobs avoided / month | break-even $ per late job (2 routers) |")
+    lines.append("|---:|---:|---:|---:|---:|")
+    for lam in (3.8, 4.0, 4.2):
+        rb = replicate(Params(lam=lam), 400, seed0=30000)
+        r2 = replicate(Params(lam=lam, machines=2), 30, seed0=40000)
+        lo, hi = [(rb["late_pct"][0] + s * rb["late_pct"][1] - r2["late_pct"][0]) / 100 * lam * DAYS_PER_MONTH for s in (-1, 1)]
+        mid = (rb["late_pct"][0] - r2["late_pct"][0]) / 100 * lam * DAYS_PER_MONTH
+        c2 = capacity_cost(2, 8.0)
+        lines.append(f"| {lam:.1f} | {fmt(*rb['late_pct'], 1)} | {fmt(*r2['late_pct'], 2)} | {mid:.1f} ({lo:.1f}–{hi:.1f}) | "
+                     f"{c2 / mid:,.0f} ({c2 / hi:,.0f}–{c2 / lo:,.0f}) |")
+
+    # 5) year-to-year spread at the base case: one replication = one simulated year
+    import numpy as np
+    from des import simulate
+    xs = np.array([simulate(Params(lam=4.0), sd)["late_pct"] for sd in range(30000, 30400)])
+    q = np.percentile(xs, [10, 50, 90])
+    lines.append(f"\n## Year-to-year spread, 1 router × 8 h at λ = 4.0 (400 simulated years)\n")
+    lines.append(f"late %: mean {xs.mean():.1f}, median {q[1]:.1f}, 10th pct {q[0]:.1f}, 90th pct {q[2]:.1f}, worst {xs.max():.1f}")
+
     lines.append("\nCapacity cost per month: " + ", ".join(f"{l}: ${capacity_cost(m, h):,.0f}" for l, m, h in CONFIGS))
     lines.append(f"\nRuntime: {time.time() - t_start:.0f} s")
     text = "\n".join(lines)
