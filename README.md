@@ -1,6 +1,6 @@
 # des-capacity — when does a second CNC router pay off?
 
-**Headline (base case, 4 orders/day, router 84% busy):** one router on one shift lets 5.4% ± 1.9% of jobs finish late, with a 95th-percentile lead time of 3.1 working days. A leased second router (≈ $1,706/month incl. extra operator time) removes almost all lateness; it pays once a late job costs more than about **$264**, or once orders rise above about **4.2/day** at $150 per late job. Two hours of daily overtime is a close substitute until about 4.6 orders/day.
+**Headline (base case, 4 orders/day, router ~85% busy):** one router on one shift lets about 7.6% ± 0.7% of jobs finish late (400 simulated years), with a 95th-percentile lead time of about 3 working days. A leased second router (≈ $1,706/month incl. extra operator time) removes almost all lateness; at this load it pays once a late job costs more than about **$271** (CI $248–299), and at $150 per late job it pays from about **4.2 orders/day** (≈ 89% busy). Two hours of daily overtime is a close substitute (≈ $170/month dearer) up to about 4.6 orders/day.
 
 Reference code for the blog post *Discrete-event simulation: when does a second machine pay off?* on [yigitc.tech](https://yigitc.tech/blog/discrete-event-simulation-second-machine). The in-browser demo (`public/demos/des-capacity/index.html` in the website repo) is a JavaScript port of the same model, and `validate.py` checks the two against each other.
 
